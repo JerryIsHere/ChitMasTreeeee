@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCII Christmas Tree — Pure Code</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="viewport">
+    <div class="stage-frame">
+      <canvas id="sceneCanvas" width="576" height="1024"></canvas>
+      <div class="export-toast" id="exportToast" role="status" aria-live="polite"></div>
+
+      <div class="hud" id="hud">
+        <div class="hud-row">
+          <button id="playPauseBtn" class="hud-btn" title="Play / Pause (Space)">⏸ Pause</button>
+          <button id="replayBtn" class="hud-btn" title="Replay (R)">↻ Replay</button>
+          <button id="toggleCodeBtn" class="hud-btn active" title="Toggle Code Editor (C)">&lt;/&gt; Code</button>
+          <button id="recordBtn" class="hud-btn" title="Export 22s H.264 MP4 Video">⏺ MP4</button>
+        </div>
+        <div class="hud-row hud-row-secondary">
+          <input
+            id="timelineSlider"
+            type="range"
+            min="0"
+            max="25"
+            step="0.05"
+            value="0"
+            aria-label="Timeline"
+          />
+          <span id="timeLabel" class="time-label">00.0s</span>
+          <label class="to-input-wrap" title="Customize Santa's speech bubble">
+            <span>To:</span>
+            <input id="recipientInput" type="text" maxlength="14" value="Boo" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/snowfall.js"></script>
+  <script src="js/tree3d.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/codePanel.js"></script>
+  <script src="js/mp4-muxer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

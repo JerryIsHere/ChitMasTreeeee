@@ -1,0 +1,179 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 25%, #0b1926 0%, #03070d 70%, #010306 100%);
+  color: #dbe9f4;
+  font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  overflow: hidden;
+  user-select: none;
+}
+
+.viewport {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.stage-frame {
+  position: relative;
+  height: min(96vh, 1024px);
+  aspect-ratio: 9 / 16;
+  max-width: 96vw;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(120, 190, 220, 0.14);
+  background: #040a11;
+}
+
+#sceneCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(7, 16, 25, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(130, 200, 230, 0.18);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.stage-frame:hover .hud,
+.hud.visible,
+.hud:focus-within {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hud-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-row-secondary {
+  gap: 8px;
+}
+
+.hud-btn {
+  flex: 1;
+  appearance: none;
+  border: 1px solid rgba(130, 205, 235, 0.22);
+  background: rgba(18, 36, 52, 0.72);
+  color: #d6eef8;
+  font: inherit;
+  font-size: 11px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.hud-btn:hover {
+  background: rgba(32, 66, 94, 0.9);
+  border-color: rgba(140, 230, 255, 0.45);
+}
+
+.hud-btn.active {
+  background: rgba(34, 108, 128, 0.5);
+  border-color: rgba(110, 235, 220, 0.55);
+  color: #aef7ee;
+}
+
+.hud-btn.recording {
+  background: rgba(190, 38, 56, 0.75);
+  border-color: rgba(255, 110, 125, 0.8);
+  color: #fff;
+}
+
+#timelineSlider {
+  flex: 1;
+  accent-color: #5eead4;
+  height: 4px;
+  cursor: pointer;
+}
+
+.time-label {
+  font-size: 11px;
+  color: #8cb4c9;
+  min-width: 38px;
+  text-align: right;
+}
+
+.to-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #9dc3d6;
+  background: rgba(14, 28, 42, 0.85);
+  border: 1px solid rgba(130, 200, 230, 0.22);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+#recipientInput {
+  width: 62px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fef3c7;
+  font: inherit;
+  font-size: 11px;
+}
+
+.export-toast {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  max-width: 88%;
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: rgba(8, 20, 31, 0.9);
+  border: 1px solid rgba(110, 225, 235, 0.35);
+  color: #e2f5ff;
+  font-size: 11.5px;
+  text-align: center;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 10;
+}
+
+.export-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.export-toast.error {
+  border-color: rgba(255, 110, 130, 0.65);
+  color: #ffd5dc;
+}
